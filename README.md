@@ -1,34 +1,29 @@
 # Agentic Workspace
 
-A personal laboratory for exploring and building AI agent systems —
-from simple tool-calling agents to complex multi-agent pipelines.
+A personal sandbox for learning and practicing agentic AI — small,
+self-contained experiments rather than a single production app.
 
-## What's inside
+## Purpose
 
-- Single agents with tool use and memory
-- Multi-agent orchestration 
-- RAG pipelines for knowledge-augmented agents
-- Autonomous task execution experiments
-- Deployment-ready agent APIs
+This repo exists to build intuition for how AI agents work in practice:
+tool use, memory, planning, and orchestration, along with the failure
+modes that only show up once you actually build the thing. Expect a mix
+of throwaway scripts, half-finished ideas, and the occasional polished
+experiment.
 
-## Stack
+## What you might find here
 
-- Python 3.13+
-- Anthropic 
-- FastAPI
-- Docker
+- Single-agent setups with tool calling and memory
+- Multi-agent orchestration and hand-offs
+- RAG pipelines for knowledge-grounded agents
+- Autonomous / long-running task experiments
+- Notes on what worked, what didn't, and why
 
-
-
-## Getting started
-
-\`\`bash
-git clone https://github.com/yourname/agentic-workspace
-cd agentic-workspace
-cp .env.example .env
-docker compose up
-\`\`
+Each experiment generally lives in its own folder with whatever setup
+instructions it needs — there's no single stack or entry point for the
+whole repo.
 
 ## Status
 
- Actively maintained — new experiments added regularly.
+Actively evolving. Structure and contents will change as new experiments
+are added.
