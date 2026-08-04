@@ -11,16 +11,23 @@ README.md for the full description.
 
 ## Current state
 
-The repository has no code yet — only README.md, LICENSE, and .gitignore.
-There is no fixed language, framework, or build system for the project as a
-whole, and none should be assumed.
+The repository has no code yet — only README.md, LICENSE, .gitignore, and
+this file. There is no build system in place yet.
+
+## Stack
+
+- Python 3.13+
+- Pydantic
+
+Use this stack for new experiments unless there's a specific reason to
+reach for something else.
 
 ## Working here
 
 - Each experiment is expected to live in its own folder and be
   self-contained, including whatever setup, build, lint, and test commands
-  it needs. Don't assume commands or tooling from one experiment apply to
-  another.
+  it needs on top of the shared stack above. Don't assume commands or
+  tooling from one experiment apply to another.
 - Before adding commands or architecture notes to this file, check whether
   they apply repo-wide or only to a specific experiment folder — prefer a
   README inside that folder for experiment-specific instructions, and keep

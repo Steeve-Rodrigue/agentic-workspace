@@ -20,8 +20,12 @@ experiment.
 - Notes on what worked, what didn't, and why
 
 Each experiment generally lives in its own folder with whatever setup
-instructions it needs — there's no single stack or entry point for the
-whole repo.
+instructions it needs, on top of the shared stack below.
+
+## Stack
+
+- Python 3.13+
+- Pydantic
 
 ## Status
 

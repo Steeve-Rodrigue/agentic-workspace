@@ -262,3 +262,6 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Claude Code local settings (machine-specific, not shared)
+.claude/settings.local.json
