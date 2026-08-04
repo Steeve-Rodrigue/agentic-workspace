@@ -26,6 +26,24 @@ instructions it needs, on top of the shared stack below.
 
 - Python 3.13+
 - Pydantic
+- [uv](https://docs.astral.sh/uv/) for dependency management
+- [ruff](https://docs.astral.sh/ruff/) for linting and formatting
+- [pre-commit](https://pre-commit.com/) for git-hook enforcement
+
+## Getting started
+
+\`\`\`bash
+uv sync                        # install dependencies into .venv
+uv run pre-commit install      # wire up git hooks (once per clone)
+\`\`\`
+
+Common commands:
+
+\`\`\`bash
+uv run ruff check .    # lint
+uv run ruff format .   # format
+uv run pytest          # run tests
+\`\`\`
 
 ## Status
 

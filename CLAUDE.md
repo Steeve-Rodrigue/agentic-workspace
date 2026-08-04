@@ -11,16 +11,33 @@ README.md for the full description.
 
 ## Current state
 
-The repository has no code yet — only README.md, LICENSE, .gitignore, and
-this file. There is no build system in place yet.
+No experiments exist yet — only the root tooling config (README.md,
+LICENSE, .gitignore, this file, pyproject.toml, .pre-commit-config.yaml)
+is in place.
 
 ## Stack
 
 - Python 3.13+
 - Pydantic
+- uv for dependency management and running commands
+- ruff for linting and formatting
+- pre-commit for git-hook enforcement of the above
 
 Use this stack for new experiments unless there's a specific reason to
 reach for something else.
+
+## Commands
+
+- `uv sync` — install/update the environment from `uv.lock`
+- `uv run ruff check .` — lint
+- `uv run ruff format .` — format
+- `uv run pytest` — run tests
+- `uv run pre-commit run --all-files` — run all pre-commit hooks on demand
+- `uv add <package>` / `uv add --dev <package>` — add a runtime/dev dependency (updates `pyproject.toml` and `uv.lock`)
+
+`pre-commit install` has already been run against this clone's `.git/hooks`;
+a fresh clone needs `uv run pre-commit install` once before hooks fire
+automatically on commit.
 
 ## Working here
 

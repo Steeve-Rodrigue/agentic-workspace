@@ -2,17 +2,20 @@
 name = "agentic-workspace"
 version = "0.1.0"
 description = "Personal sandbox for practicing agentic AI"
+authors = [
+    { name = "Steeve-Rodrigue", email = "steeve-rodrigue.takougoum@eleve.ensai.fr" }
+]
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pydantic>=2.9",
+    "pydantic>=2.13.4",
 ]
 
 [dependency-groups]
 dev = [
-    "pre-commit>=4.0",
-    "pytest>=8.0",
-    "ruff>=0.16",
+    "pre-commit>=4.6.1",
+    "pytest>=9.1.1",
+    "ruff>=0.16.1",
 ]
 
 [tool.uv]
