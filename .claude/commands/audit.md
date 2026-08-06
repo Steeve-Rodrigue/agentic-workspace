@@ -1,5 +1,6 @@
 <!-- .claude/commands/audit.md -->
 Review the dependency list in package.json.
+
 For each dependency:
 1. Check if there are known vulnerabilities
 2. Check if a newer major version exists

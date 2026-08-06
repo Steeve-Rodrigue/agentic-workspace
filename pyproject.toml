@@ -3,7 +3,7 @@ name = "agentic-workspace"
 version = "0.1.0"
 description = "Personal sandbox for practicing agentic AI"
 authors = [
-    { name = "Steeve-Rodrigue", email = "steeve-rodrigue.takougoum@eleve.ensai.fr" }
+    { name = "Steeve-Rodrigue", email = "" }
 ]
 readme = "README.md"
 requires-python = ">=3.13"
