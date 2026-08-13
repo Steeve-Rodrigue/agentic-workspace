@@ -107,6 +107,52 @@ Assumes `/backend-init` has already run: `pyproject.toml` exists with `fastapi`,
 
    **`app/repos/CLAUDE.md`**: repos are the only layer that issues database queries; every repo function should have a corresponding test. Note explicitly: *if this project is multi-tenant, add a rule here that every repo function takes the tenant/user id as its first parameter — that decision is project-specific and not assumed by this generic scaffold.*
 
+6. Write a `Makefile` at the repo root with convenience targets wrapping the `uv`/Docker/Alembic commands used across this whole `backend-*` family, so they don't have to be memorized or re-typed. Some targets (`docker-*`, `migrate`, `revision`) depend on files created by later steps (`/backend-docker`, `/backend-health`) — that's fine, define them anyway; they just aren't runnable until those steps have completed, same as `app/main.py` referencing a router that doesn't exist until `/backend-health`:
+   ```makefile
+   .PHONY: install run test lint format check migrate revision docker-up docker-down docker-logs precommit clean
+
+   install: ## Sync dependencies (runtime + dev)
+   	uv sync
+
+   run: ## Run the dev server with auto-reload
+   	uv run uvicorn app.main:app --reload
+
+   test: ## Run the test suite with coverage
+   	uv run pytest --cov=app
+
+   lint: ## Check lint rules (no changes)
+   	uv run ruff check .
+
+   format: ## Auto-fix lint issues and format code
+   	uv run ruff check --fix .
+   	uv run ruff format .
+
+   check: lint ## Lint + format-check, no writes (what CI runs)
+   	uv run ruff format --check .
+
+   migrate: ## Apply migrations up to head
+   	uv run alembic upgrade head
+
+   revision: ## Autogenerate a new migration (usage: make revision m="add users table")
+   	uv run alembic revision --autogenerate -m "$(m)"
+
+   docker-up: ## Start api + db + adminer
+   	docker compose up -d
+
+   docker-down: ## Stop and remove containers
+   	docker compose down
+
+   docker-logs: ## Tail logs from all services
+   	docker compose logs -f
+
+   precommit: ## Run all pre-commit hooks against the whole repo
+   	uv run pre-commit run --all-files
+
+   clean: ## Remove caches and bytecode
+   	find . -type d -name '__pycache__' -exec rm -rf {} +
+   	rm -rf .pytest_cache .ruff_cache
+   ```
+
 ## Do NOT
 
 - Do not write any domain models (users, orders, whatever the app is actually about) — this command only creates the skeleton.
@@ -115,7 +161,7 @@ Assumes `/backend-init` has already run: `pyproject.toml` exists with `fastapi`,
 
 ## Verification
 
-Run `uv run python -c "from app.main import app; print(app.title)"` to confirm the app imports cleanly with no routers wired in yet. Report the file tree created.
+Run `uv run python -c "from app.main import app; print(app.title)"` to confirm the app imports cleanly with no routers wired in yet. Run `make -n test` (or similar dry-run target) to confirm the `Makefile` parses. Report the file tree created, including the `Makefile`.
 
 ## Next step
 

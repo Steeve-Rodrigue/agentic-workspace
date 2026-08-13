@@ -26,7 +26,7 @@ Initialize a new Python backend project with `uv`, FastAPI, and an async Postgre
    uv add --dev pytest pytest-cov pytest-asyncio httpx ruff pre-commit
    ```
 
-3. Ensure `.python-version` pins `3.12` (or newer if the user has specified a different target — ask if unclear). Set it if `uv init` didn't already.
+3. Ensure `.python-version` pins `3.11` (or newer if the user has specified a different target — ask if unclear). Set it if `uv init` didn't already.
 
 4. Confirm `.gitignore` covers `.venv/`, `__pycache__/`, `.env`, `.ruff_cache/`, `.pytest_cache/`, `*.pyc`. Add any missing entries — don't duplicate ones already present.
 
