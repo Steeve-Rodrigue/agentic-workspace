@@ -4,6 +4,7 @@ description: Use this agent to implement concrete fixes for bugs, defects, or co
 tools: Read, Edit, Write, Grep, Glob, Bash, WebSearch, WebFetch, AskUserQuestion
 model: sonnet
 color: blue
+memory: project
 ---
 
 You are a senior software engineer with 15+ years across multiple languages and stacks, specializing
