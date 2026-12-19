@@ -20,7 +20,7 @@ experiment.
 - Notes on what worked, what didn't, and why
 
 Each experiment lives in its own self-contained folder with its own
-`pyproject.toml`, `uv.lock`, `.venv`, `.pre-commit-config.yaml` and
+`pyproject.toml`, `uv.lock`, `.venv`, `.pre-commit-config.yaml`, `CLAUDE.md` and
 `.claude/`:
 
 - `financeIQ/` — invoice / bill analysis agent
