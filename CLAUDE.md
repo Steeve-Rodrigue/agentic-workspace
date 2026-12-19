@@ -9,11 +9,17 @@ experiments (tool-calling agents, multi-agent orchestration, RAG pipelines,
 autonomous task runners) rather than a single production application. See
 README.md for the full description.
 
-## Current state
+## Layout
 
-No experiments exist yet — only the root tooling config (README.md,
-LICENSE, .gitignore, this file, pyproject.toml, .pre-commit-config.yaml)
-is in place.
+One git repo, one self-contained folder per experiment:
+
+- `financeIQ/` — invoice / bill analysis (claude-agent-sdk, FastAPI, pdfplumber, OCR)
+- `shopmate/` — shopping assistant (minimal so far)
+
+Each project folder has its own `pyproject.toml`, `uv.lock`, `.venv`,
+`.python-version`, `.pre-commit-config.yaml`, `README.md` and `.claude/`
+(agents, commands, skills, hooks). The root holds only README, LICENSE,
+.gitignore, this file and the pre-commit router.
 
 ## Stack
 
@@ -28,16 +34,18 @@ reach for something else.
 
 ## Commands
 
-- `uv sync` — install/update the environment from `uv.lock`
-- `uv run ruff check .` — lint
-- `uv run ruff format .` — format
-- `uv run pytest` — run tests
-- `uv run pre-commit run --all-files` — run all pre-commit hooks on demand
-- `uv add <package>` / `uv add --dev <package>` — add a runtime/dev dependency (updates `pyproject.toml` and `uv.lock`)
+Run from inside a project folder (e.g. `cd financeIQ`):
 
-`pre-commit install` has already been run against this clone's `.git/hooks`;
-a fresh clone needs `uv run pre-commit install` once before hooks fire
-automatically on commit.
+- `uv sync` — install/update that project's environment from its `uv.lock`
+- `uv run ruff check .` / `uv run ruff format .` — lint / format
+- `uv run pytest` — run tests
+- `uv add <package>` / `uv add --dev <package>` — add a dependency to that project
+
+Pre-commit: git only runs the root `.pre-commit-config.yaml`, which routes
+staged files to `<project>/.pre-commit-config.yaml` (needs `pre-commit` on
+PATH; installed globally). `pre-commit run --all-files` at the root checks
+everything. When adding a new project folder, add a router hook for it in
+the root config and an `exclude` entry for the root-only hooks.
 
 ## Working here
 

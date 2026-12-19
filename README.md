@@ -19,8 +19,12 @@ experiment.
 - Autonomous / long-running task experiments
 - Notes on what worked, what didn't, and why
 
-Each experiment generally lives in its own folder with whatever setup
-instructions it needs, on top of the shared stack below.
+Each experiment lives in its own self-contained folder with its own
+`pyproject.toml`, `uv.lock`, `.venv`, `.pre-commit-config.yaml` and
+`.claude/`:
+
+- `financeIQ/` — invoice / bill analysis agent
+- `shopmate/` — shopping assistant agent
 
 ## Stack
 
@@ -32,18 +36,17 @@ instructions it needs, on top of the shared stack below.
 
 ## Getting started
 
-\`\`\`bash
-uv sync                        # install dependencies into .venv
-uv run pre-commit install      # wire up git hooks (once per clone)
-\`\`\`
+```bash
+pre-commit install             # wire up git hooks (once per clone, at the root)
+cd financeIQ                   # or any other project folder
+uv sync                        # create that project's .venv
+uv run ruff check .            # lint
+uv run ruff format .           # format
+uv run pytest                  # run tests
+```
 
-Common commands:
-
-\`\`\`bash
-uv run ruff check .    # lint
-uv run ruff format .   # format
-uv run pytest          # run tests
-\`\`\`
+The root `.pre-commit-config.yaml` routes staged files to each project's
+own `.pre-commit-config.yaml`; register new projects there.
 
 ## Status
 
