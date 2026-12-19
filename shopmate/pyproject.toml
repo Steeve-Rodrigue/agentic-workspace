@@ -8,7 +8,9 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "langchain-mistralai>=1.2.1",
     "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
@@ -36,6 +38,9 @@ select = [
     "SIM", # flake8-simplify
     "C4",  # flake8-comprehensions
 ]
+
+[tool.ruff.lint.per-file-ignores]
+"*.ipynb" = ["E402", "E501"] # imports in later cells, long lines
 
 [tool.ruff.format]
 quote-style = "double"
