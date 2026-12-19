@@ -1,7 +1,7 @@
 [project]
-name = "agentic-workspace"
+name = "financeiq"
 version = "0.1.0"
-description = "Personal sandbox for practicing agentic AI"
+description = "FinanceIQ: agentic invoice/bill analysis experiment"
 authors = [
     { name = "Steeve-Rodrigue", email = "" }
 ]
@@ -20,6 +20,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "httpx2>=2.10.0",
+    "ipykernel>=7.4.0",
     "pre-commit>=4.6.1",
     "pytest>=9.1.1",
     "ruff>=0.16.1",

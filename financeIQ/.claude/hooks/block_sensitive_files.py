@@ -91,9 +91,7 @@ def _normalize_bash_command(command: str) -> str:
     assignments = dict(_ASSIGNMENT_RE.findall(normalized))
     if assignments:
         for _ in range(3):  # a handful of passes covers simple var-to-var chains
-            expanded = _VAR_REF_RE.sub(
-                lambda m: assignments.get(m.group(1) or m.group(2), m.group(0)), normalized
-            )
+            expanded = _VAR_REF_RE.sub(lambda m: assignments.get(m.group(1) or m.group(2), m.group(0)), normalized)
             if expanded == normalized:
                 break
             normalized = expanded

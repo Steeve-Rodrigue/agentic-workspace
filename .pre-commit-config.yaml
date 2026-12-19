@@ -1,26 +1,36 @@
+# Root router: git only runs this file, so it hands each project's staged
+# files to that project's own .pre-commit-config.yaml. Add a hook here when
+# a new project folder is created.
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.1
+  - repo: local
     hooks:
-      - id: ruff-check
-        args: [--fix]
-      - id: ruff-format
+      - id: financeiq
+        name: financeIQ checks
+        entry: pre-commit run --config financeIQ/.pre-commit-config.yaml --files
+        language: system
+        files: ^financeIQ/
+        require_serial: true
+      - id: shopmate
+        name: shopmate checks
+        entry: pre-commit run --config shopmate/.pre-commit-config.yaml --files
+        language: system
+        files: ^shopmate/
+        require_serial: true
 
+  # Files at the root itself (README, CLAUDE.md, this config, ...)
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^(financeIQ|shopmate)/
       - id: end-of-file-fixer
+        exclude: ^(financeIQ|shopmate)/
       - id: check-yaml
-      - id: check-toml
-      - id: check-added-large-files
+        exclude: ^(financeIQ|shopmate)/
       - id: check-merge-conflict
+        exclude: ^(financeIQ|shopmate)/
 
-  - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.12.1
-    hooks:
-      - id: uv-lock
-
+  # Secret scan over everything staged, repo-wide
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:
