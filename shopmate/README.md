@@ -1,12 +1,23 @@
 # ShopMate
 
-Agentic shopping assistant experiment.
+Customer-support agent for a fictional online store, built with Mistral.
+It answers order and refund questions from retrieved data: the LLM decides
+which tool to call, Python enforces the business rules.
 
-- `notebook/` — exploration notebooks (use this folder's `.venv` as kernel)
+## Setup
 
 ```bash
-uv sync               # create .venv
-uv run ruff check .   # lint
-uv run pytest         # tests
-pre-commit run --config shopmate/.pre-commit-config.yaml --all-files   # from repo root
+uv sync                # create .venv from uv.lock
+cp .env.example .env   # then add your MISTRAL_API_KEY
+```
+
+Open `notebook/shopmate.ipynb` and select this folder's `.venv` as the kernel.
+
+## Checks
+
+```bash
+uv run ruff check .    # lint
+uv run ruff format .   # format
+uv run pytest          # tests
+pre-commit run --config shopmate/.pre-commit-config.yaml --all-files   # from the repo root
 ```
