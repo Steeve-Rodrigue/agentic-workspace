@@ -1,0 +1,35 @@
+# langraph hooks. Pre-commit runs from the git root, so paths are root-relative.
+# Invoked by the root .pre-commit-config.yaml router; run by hand with:
+#   pre-commit run --config langraph/.pre-commit-config.yaml --all-files
+files: ^langraph/
+
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # Strip notebook outputs: small diffs, and no printed secrets in git
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.9.2
+    hooks:
+      - id: nbstripout
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.9.24
+    hooks:
+      - id: uv-lock
+        args: [--project, langraph]
+        files: ^langraph/(uv\.lock|pyproject\.toml)$

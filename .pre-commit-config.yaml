@@ -16,19 +16,25 @@ repos:
         language: system
         files: ^shopmate/
         require_serial: true
+      - id: langraph
+        name: langraph checks
+        entry: pre-commit run --config langraph/.pre-commit-config.yaml --files
+        language: system
+        files: ^langraph/
+        require_serial: true
 
   # Files at the root itself (README, CLAUDE.md, this config, ...)
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^(financeIQ|shopmate)/
+        exclude: ^(financeIQ|shopmate|langraph)/
       - id: end-of-file-fixer
-        exclude: ^(financeIQ|shopmate)/
+        exclude: ^(financeIQ|shopmate|langraph)/
       - id: check-yaml
-        exclude: ^(financeIQ|shopmate)/
+        exclude: ^(financeIQ|shopmate|langraph)/
       - id: check-merge-conflict
-        exclude: ^(financeIQ|shopmate)/
+        exclude: ^(financeIQ|shopmate|langraph)/
 
   # Secret scan over everything staged, repo-wide
   - repo: https://github.com/gitleaks/gitleaks
