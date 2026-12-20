@@ -25,6 +25,8 @@ Each experiment lives in its own self-contained folder with its own
 
 - `financeIQ/` — invoice / bill analysis agent
 - `shopmate/` — shopping assistant agent
+- `langraph/` — LangGraph playground
+- `another_project/` — job research agent
 
 ## Stack
 
